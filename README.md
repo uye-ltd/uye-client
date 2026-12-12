@@ -78,7 +78,7 @@ On every push to `master`, GitHub Actions builds the Docker image and pushes it 
 ghcr.io/uye-ltd/uye-client:latest
 ```
 
-The workflow runs on the self-hosted `uye-runner` runner. Required repository secrets:
+The workflow runs on a GitHub-hosted runner (`ubuntu-latest`). Required repository secrets:
 
 | Secret | Description |
 |---|---|
