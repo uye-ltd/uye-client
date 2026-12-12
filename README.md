@@ -46,9 +46,9 @@ docker build \
   -t uye-client .
 ```
 
-3-stage build: `deps` (pnpm install) → `builder` (next build) → `nginx` (serves `out/`).
+3-stage build: `deps` (npm ci) → `builder` (next build) → `nginx` (serves `out/`).
 
-> The Dockerfile uses **pnpm**. Local development uses npm.
+> The Dockerfile and local development both use npm with `package-lock.json`.
 
 ## Project Structure
 
