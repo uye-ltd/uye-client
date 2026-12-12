@@ -2,17 +2,13 @@
 FROM node:20-alpine AS deps
 WORKDIR /app
 
-# Install pnpm
-RUN corepack enable && corepack prepare pnpm@latest --activate
-
-COPY package.json pnpm-lock.yaml* ./
-RUN pnpm install --frozen-lockfile
+# The repo is managed with npm (package-lock.json); `npm ci` installs exactly the lockfile.
+COPY package.json package-lock.json ./
+RUN npm ci
 
 # ── Stage 2: build ────────────────────────────────────────────────────────────
 FROM node:20-alpine AS builder
 WORKDIR /app
-
-RUN corepack enable && corepack prepare pnpm@latest --activate
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -24,7 +20,7 @@ ARG NEXT_PUBLIC_ICECAST_URL
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_ICECAST_URL=$NEXT_PUBLIC_ICECAST_URL
 
-RUN pnpm build
+RUN npm run build
 
 # ── Stage 3: serve with nginx ─────────────────────────────────────────────────
 FROM nginx:alpine AS runner
